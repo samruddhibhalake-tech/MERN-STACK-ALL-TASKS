@@ -1,26 +1,27 @@
 
-# Laundry Wallah / Laundry Mart
+# Task 09 - CSS Button Interactive Transforms
 
-## Project Description
-A basic HTML webpage for a laundry service business.
+## Description
+Adding hover transformation effects to the
+Laundry Mart hero section CTA button.
 
-## Objective
-To create a webpage showcasing laundry services,
-pricing information and booking options.
-
-## Technologies Used
+## Technologies
 - HTML5
-- Visual Studio Code
-- Google Chrome
+- CSS3
 
-## Website Sections
-1. Header
-2. About Us
-3. Laundry Image
-4. Our Services
-5. Price List
-6. Book Now Form
-7. Footer
+## Concepts Used
+- CSS Hover
+- CSS Transform
+- Scale
+- Rotate
+- Transition
+- Transform Origin
+
+## Features
+- Button increases in size on hover.
+- Button tilts on hover.
+- Smooth transition animation.
 
 ## How to Run
-Open index.html in Google Chrome.
+Open index.html in Chrome and hover
+over the Book a Service button.

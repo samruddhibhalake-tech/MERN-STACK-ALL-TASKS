@@ -1,106 +1,85 @@
-# Task 34 – Schema Reference and Populate
+# Task 36 – JWT Authentication
 
-## Project Overview
-ConnectHub is a full-stack application built using React,
-Node.js, Express.js, MongoDB and Mongoose.
+A full-stack authentication application using React, Express,
+MongoDB, Mongoose and JSON Web Tokens.
 
-It demonstrates how one Mongoose schema can reference
-another schema and how populate() retrieves related data.
+## Features
 
-## Technologies
-- React.js
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
+- User registration
+- User login
+- Password hashing using bcryptjs
+- JWT token generation
+- Protected backend API
+- JWT storage in browser Local Storage
+- Protected React dashboard
+- Logout functionality
+- Error handling and validation
+
+## Technology Stack
+
+Frontend:
+- React
+- React Router DOM
 - Axios
 - CSS
 
-## Features
-1. Create users with name and email.
-2. View all registered users.
-3. Create posts with title and content.
-4. Select an author for every post.
-5. Store a MongoDB ObjectId reference to the User.
-6. Retrieve posts with populated author information.
-7. Display posts dynamically in React.
+Backend:
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- JSON Web Token
+- bcryptjs
 
-## Project Structure
-- server/models: User and Post schemas
-- server/routes: User and Post API routes
-- server/server.js: Express server and MongoDB connection
-- client/src: React frontend components and API calls
+## Backend Setup
 
-## Requirements
-- Node.js and npm
-- MongoDB Community Server or MongoDB Atlas
-
-## Environment Configuration
-Create server/.env:
-
-PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/task34_database
-
-For MongoDB Atlas, use your Atlas connection string.
-
-## Installation
-From the root project directory:
+Open terminal inside backend:
 
 npm install
-npm run install:all
 
-## Run the Project
+Configure backend/.env with your MongoDB URI and JWT secret.
+
+Start backend:
 
 npm run dev
 
-Frontend:
-http://localhost:5173
-
-Backend:
+Backend URL:
 http://localhost:5000
 
-Health check:
-http://localhost:5000/api/health
+## Frontend Setup
+
+Open another terminal inside frontend:
+
+npm install
+
+Start frontend:
+
+npm run dev
+
+Open the Vite URL displayed in terminal.
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
-| POST | /users | Create a user |
-| GET | /users | Get all users |
-| POST | /posts | Create a post linked to a user |
-| GET | /posts | Get all posts with user information |
+POST /api/auth/register
+POST /api/auth/login
+GET /api/auth/protected
 
-## Schema Relationship
+The protected endpoint requires:
 
-User Schema:
-- name
-- email
-
-Post Schema:
-- title
-- content
-- user (ObjectId reference to User)
-
-The Post schema uses ref: "User".
-
-The GET /posts route uses:
-
-.populate("user", "name email")
-
-This returns the author's name and email along with each post.
+Authorization: Bearer YOUR_JWT_TOKEN
 
 ## Testing
-1. Start MongoDB.
-2. Run the backend and frontend.
-3. Create a user.
-4. Create a post and select that user.
-5. Refresh the page.
-6. Verify that the post and author information are displayed.
 
-## Learning Outcomes
-- Creating Mongoose schemas.
-- Connecting MongoDB collections using ObjectId.
-- Using schema references.
-- Using Mongoose populate().
-- Creating REST APIs with Express.
-- Connecting a React frontend to a backend using Axios.
+1. Register a new account.
+2. Login with the registered credentials.
+3. Check that a JWT token is stored in Local Storage.
+4. Open the dashboard.
+5. Check the protected user information.
+6. Logout.
+7. Try accessing /dashboard without a token.
+
+## Security
+
+Passwords are hashed before database storage.
+JWT tokens expire after the configured duration.
+Protected API requests require a valid JWT.
